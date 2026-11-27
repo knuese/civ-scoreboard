@@ -1,0 +1,26 @@
+{
+  "name": "civ-scoreboard",
+  "version": "1.0.0",
+  "description": "Advanced Civilization scoreboard",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "format": "npx oxfmt",
+    "lint": "npx oxlint && npx oxfmt --check",
+    "lint:fix": "npx oxlint --fix && npm run format",
+    "start": "npx vite",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "solid-js": "1.9.20"
+  },
+  "devDependencies": {
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "vite": "8.4.0",
+    "vite-plugin-solid": "2.11.17"
+  }
+}
