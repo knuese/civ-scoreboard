@@ -4,7 +4,5 @@
   "printWidth": 80,
   "singleQuote": true,
   "trailingComma": "none",
-  "ignorePatterns": [
-    "node_modules"
-  ]
+  "ignorePatterns": ["node_modules"]
 }
