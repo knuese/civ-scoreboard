@@ -1,3 +1,7 @@
 export const Scoreboard = () => {
-  return 'Scoreboard'
+  return (
+    <div class="tab-content">
+      <p>Scoreboard</p>
+    </div>
+  )
 }
