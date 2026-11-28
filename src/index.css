@@ -3,11 +3,10 @@
 }
 
 body {
-  width: 100vw;
-  height: 100vh;
   overflow: hidden;
   background-image: url('/images/map.svg');
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 100% 100%;
+  margin: 0;
 }
