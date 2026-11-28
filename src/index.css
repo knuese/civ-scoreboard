@@ -1,3 +1,7 @@
+:root {
+  --color_blue: #4daacc;
+}
+
 * {
   font-family: fantasy;
 }

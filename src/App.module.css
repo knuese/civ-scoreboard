@@ -17,7 +17,7 @@
   position: relative;
   width: 100%;
   height: calc(100% - 60px);
-  padding: 5px;
+  padding: 8px 16px;
   margin: 30px;
 }
 
@@ -25,6 +25,26 @@
   margin: 8px;
   font-size: 20px;
   user-select: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  border-bottom: 1px solid var(--color_blue);
+
+  span {
+    cursor: pointer;
+    display: block;
+    padding: 4px;
+    border: 1px solid var(--color_blue);
+    border-bottom: 0;
+  }
+
+  .active {
+    background-color: var(--color_blue);
+    color: white;
+  }
 }
 
 .minimize {
@@ -36,7 +56,7 @@
 
 .minimized {
   position: absolute;
-  top: 24px;
+  top: 21px;
   right: 30px;
   height: 16px;
   padding: 4px;
