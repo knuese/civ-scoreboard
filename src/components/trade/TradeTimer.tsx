@@ -3,51 +3,72 @@ import duration from 'dayjs/plugin/duration'
 import { createSignal, Show } from 'solid-js'
 
 import styles from './TradeTimer.module.css'
-import { alarm } from './alarm.ts'
+import { ALARM } from './alarm.ts'
 
 dayjs.extend(duration)
 
 export const TradeTimer = () => {
   const [active, setActive] = createSignal(false)
-  const [totalTime, setTotalTime] = createSignal('5:00')
+  const [paused, setPaused] = createSignal(false)
+  const [timeStr, setTimeStr] = createSignal('5:00')
   const [timeRemaining, setTimeRemaining] = createSignal(0)
+  const [curTimeout, setCurTimeout] = createSignal<number>()
 
   const advanceTimer = () => {
-    let newTime!: number
+    const newTime = timeRemaining() - 1
 
-    setTimeRemaining((prev) => {
-      newTime = prev - 1
-      return newTime
-    })
+    setTimeRemaining(newTime)
 
     if (newTime > 0) {
-      return setTimeout(advanceTimer, 1000)
-    } else {
-      void alarm()
+      setCurTimeout(setTimeout(advanceTimer, 1000))
+    } else if (active()) {
+      void ALARM.play()
     }
-
-    return null
   }
 
   const start = () => {
+    if (!timeRemaining()) {
+      const [minutes, seconds] = timeStr().split(':').map(Number)
+      const totalSeconds = dayjs
+        .duration(`PT${minutes}M${seconds}S`)
+        .asSeconds()
+
+      if (isNaN(totalSeconds) || totalSeconds < 30 || totalSeconds > 600) {
+        alert('Time must be between 0:30 and 10:00')
+        setTimeStr('5:00')
+        return
+      }
+
+      setTimeRemaining(totalSeconds)
+    }
+
     setActive(true)
+    setPaused(false)
 
-    const [minutes, seconds] = totalTime().split(':').map(Number)
-    const totalSeconds = dayjs.duration(`PT${minutes}M${seconds}S`).asSeconds()
-
-    setTimeRemaining(totalSeconds)
     setTimeout(advanceTimer, 1000)
   }
 
+  const pause = () => {
+    clearTimeout(curTimeout())
+    setPaused(true)
+  }
+
   const reset = () => {
+    clearTimeout(curTimeout())
     setActive(false)
-    setTotalTime('5:00')
+    setPaused(false)
+    setTimeStr('5:00')
     setTimeRemaining(0)
   }
 
   return (
     <div class={`tab-content ${styles.tradeTimer}`}>
-      <h2>Trade Timer</h2>
+      <div class={styles.description}>
+        <h2>Trade Timer</h2>
+        <Show when={!active()}>
+          <span>Enter an amount of time between 0:30 and 10:00.</span>
+        </Show>
+      </div>
       <Show
         when={active()}
         fallback={
@@ -57,11 +78,10 @@ export const TradeTimer = () => {
             id="duration"
             placeholder="00:00"
             maxlength="5"
-            pattern="[0-5][0-9]:[0-5][0-9]"
             title="Duration (MM:SS)"
             required
-            value={totalTime()}
-            onInput={(e) => setTotalTime(e.currentTarget.value)}
+            value={timeStr()}
+            onInput={(e) => setTimeStr(e.currentTarget.value)}
           />
         }
       >
@@ -70,8 +90,13 @@ export const TradeTimer = () => {
         </div>
       </Show>
       <div class={styles.buttons}>
-        <Show when={active()} fallback={<button onClick={start}>Start</button>}>
-          <button>Pause</button>
+        <Show
+          when={active() && !paused()}
+          fallback={<button onClick={start}>Start</button>}
+        >
+          <Show when={timeRemaining() > 0}>
+            <button onClick={pause}>Pause</button>
+          </Show>
         </Show>
         <button onClick={reset}>Reset</button>
       </div>
