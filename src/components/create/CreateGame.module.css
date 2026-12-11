@@ -1,0 +1,45 @@
+.createGame {
+  margin: 100px auto;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.clickText {
+  color: blue;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 15px;
+}
+
+.teamEntry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 10px;
+
+  flex: 0 0 calc((100% - 30px) / 3);
+  box-sizing: border-box;
+  padding: 20px;
+
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 4px;
+}
+
+.removeTeam {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
