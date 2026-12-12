@@ -31,7 +31,22 @@ button {
   cursor: pointer;
   padding-top: 8px;
 
-  &:hover {
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled) &:hover {
     background-color: sandybrown;
+  }
+}
+
+p,
+div,
+span {
+  &.highlighted {
+    background-color: white;
+    width: fit-content;
+    padding: 4px 4px 0 4px;
+    margin: 0 auto;
   }
 }

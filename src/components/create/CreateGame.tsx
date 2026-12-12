@@ -10,7 +10,7 @@ import {
 import type { Game } from '../../context/GameContext.tsx'
 
 import styles from './CreateGame.module.css'
-import type { NewTeam } from '../../types'
+import type { NewTeam, Team } from '../../types'
 import { TeamEntry } from './TeamEntry.tsx'
 
 interface CreateGameProps {
@@ -34,18 +34,40 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
     )
   }
 
+  const canStart = () => {
+    const validNumTeams = teams.length > 2 && teams.length < 9
+    const allTeamsReady = teams.every((tm) => !!tm.nation && !!tm.playerName)
+
+    return validNumTeams && allTeamsReady
+  }
+
+  const startGame = () => {
+    if (teams.every((tm): tm is Team => !!tm.nation && !!tm.playerName)) {
+      props.setGame({ teams })
+    }
+  }
+
   return (
     <div class={styles.createGame}>
       <Switch>
         <Match when={mode() === Mode.New}>
-          <button
-            disabled={teams.length === 8}
-            onClick={() =>
-              setTeams((prev) => prev.concat({ id: crypto.randomUUID() }))
-            }
-          >
-            + Add Team
-          </button>
+          <p class="highlighted">
+            Add between three and eight teams. All teams must have a selected
+            nation and player name to begin.
+          </p>
+          <div class={styles.buttons}>
+            <button
+              disabled={teams.length === 8}
+              onClick={() =>
+                setTeams((prev) => prev.concat({ id: crypto.randomUUID() }))
+              }
+            >
+              + Add Team
+            </button>
+            <button disabled={!canStart()} onClick={startGame}>
+              Start Game
+            </button>
+          </div>
           <div class={styles.teams}>
             <For each={teams} keyed={(t) => t.id}>
               {(t) => (
@@ -65,7 +87,10 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
           <p>Load File</p>
         </Match>
         <Match when={!mode()}>
-          <span style={{ 'font-size': '24px' }}>
+          <div
+            class="highlighted"
+            style={{ 'font-size': '24px', 'margin-top': '100px' }}
+          >
             Create a{' '}
             <span class={styles.clickText} onClick={() => setMode(Mode.New)}>
               new game
@@ -75,7 +100,7 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
               load
             </span>{' '}
             an existing one.
-          </span>
+          </div>
         </Match>
       </Switch>
     </div>
