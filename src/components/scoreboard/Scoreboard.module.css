@@ -1,0 +1,51 @@
+.scoresTable {
+  background-color: white;
+  border-collapse: collapse;
+  border: 1px solid gray;
+
+  * {
+    font-family: sans-serif;
+    user-select: none;
+  }
+
+  thead {
+    tr {
+      background-color: gainsboro;
+    }
+  }
+
+  tbody {
+    tr {
+      &:has(td:hover) {
+        box-shadow: inset 0 0 2px 2px black;
+      }
+
+      border: 1px solid gray;
+    }
+
+    td {
+      font-size: 24px;
+      padding: 8px 0;
+      text-align: center;
+      cursor: pointer;
+    }
+  }
+}
+
+.nationTag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.teamCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .player {
+    font-size: 14px;
+    font-style: italic;
+  }
+}

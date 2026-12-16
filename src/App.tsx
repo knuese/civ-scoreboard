@@ -7,8 +7,9 @@ import {
 } from 'solid-icons/tb'
 import { Scoreboard } from './components/scoreboard/Scoreboard.tsx'
 import { TradeTimer } from './components/trade/TradeTimer.tsx'
-import { type Game } from './context/GameContext.tsx'
+import { type Game, GameContext } from './context'
 import { CreateGame } from './components/create/CreateGame.tsx'
+import { MOCK_GAME } from './mockGame.ts'
 
 enum Tab {
   Scores,
@@ -18,7 +19,7 @@ enum Tab {
 export default function App() {
   const [open, setOpen] = createSignal(true)
   const [tab, setTab] = createSignal(Tab.Scores)
-  const [game, setGame] = createSignal<Game | null>(null)
+  const [game, setGame] = createSignal<Game | null>(MOCK_GAME)
 
   return (
     <div class={styles.app}>
@@ -33,31 +34,37 @@ export default function App() {
         <div class={styles.appContainer}>
           <h4 class={styles.title}>Advanced Civilization Scoreboard</h4>
           <Show when={game()} fallback={<CreateGame setGame={setGame} />}>
-            <span class={styles.minimize} onClick={() => setOpen(false)}>
-              <TbOutlineArrowsMinimize size={16} />
-            </span>
-            <div class={styles.tabs}>
-              <span
-                class={{ [styles.active]: tab() === Tab.Scores }}
-                onClick={() => setTab(Tab.Scores)}
-              >
-                Scores
-              </span>
-              <span
-                class={{ [styles.active]: tab() === Tab.Trade }}
-                onClick={() => setTab(Tab.Trade)}
-              >
-                Trade
-              </span>
-            </div>
-            <Switch>
-              <Match when={tab() === Tab.Scores}>
-                <Scoreboard />
-              </Match>
-              <Match when={tab() === Tab.Trade}>
-                <TradeTimer />
-              </Match>
-            </Switch>
+            {(g) => (
+              <GameContext value={g()}>
+                <Show when={tab() === Tab.Scores}>
+                  <span class={styles.minimize} onClick={() => setOpen(false)}>
+                    <TbOutlineArrowsMinimize size={16} />
+                  </span>
+                </Show>
+                <div class={styles.tabs}>
+                  <span
+                    class={{ [styles.active]: tab() === Tab.Scores }}
+                    onClick={() => setTab(Tab.Scores)}
+                  >
+                    Scores
+                  </span>
+                  <span
+                    class={{ [styles.active]: tab() === Tab.Trade }}
+                    onClick={() => setTab(Tab.Trade)}
+                  >
+                    Trade
+                  </span>
+                </div>
+                <Switch>
+                  <Match when={tab() === Tab.Scores}>
+                    <Scoreboard />
+                  </Match>
+                  <Match when={tab() === Tab.Trade}>
+                    <TradeTimer />
+                  </Match>
+                </Switch>
+              </GameContext>
+            )}
           </Show>
         </div>
       </Show>
