@@ -43,7 +43,11 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
 
   const startGame = () => {
     if (teams.every((tm): tm is Team => !!tm.nation && !!tm.playerName)) {
-      props.setGame({ teams })
+      const teamData = Object.fromEntries(
+        teams.map((tm) => [tm.id, { population: 0, cities: 0, ast: 0 }])
+      )
+
+      props.setGame({ teams, teamData })
     }
   }
 

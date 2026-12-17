@@ -12,5 +12,15 @@ export const MOCK_GAME: Game = {
     { id: 't6', nation: NATIONS[5], playerName: 'Player 6' },
     { id: 't7', nation: NATIONS[6], playerName: 'Player 7' },
     { id: 't8', nation: NATIONS[7], playerName: 'Player 8' }
-  ]
+  ],
+  teamData: {
+    t1: { population: 0, cities: 0, ast: 0 },
+    t2: { population: 0, cities: 0, ast: 0 },
+    t3: { population: 0, cities: 0, ast: 0 },
+    t4: { population: 0, cities: 0, ast: 0 },
+    t5: { population: 0, cities: 0, ast: 0 },
+    t6: { population: 0, cities: 0, ast: 0 },
+    t7: { population: 0, cities: 0, ast: 0 },
+    t8: { population: 0, cities: 0, ast: 0 }
+  }
 }

@@ -21,6 +21,10 @@
       }
 
       border: 1px solid gray;
+
+      :not(:first-of-type):not(:last-of-type) {
+        width: 150px;
+      }
     }
 
     td {
@@ -28,7 +32,22 @@
       padding: 8px 0;
       text-align: center;
       cursor: pointer;
+
+      input {
+        font-size: 24px;
+        text-align: center;
+        width: 100px;
+      }
+
+      input[type='number']::-webkit-inner-spin-button,
+      input[type='number']::-webkit-outer-spin-button {
+        opacity: 1;
+      }
     }
+  }
+
+  .nationTag b {
+    padding-top: 0;
   }
 }
 
@@ -37,6 +56,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+
+  b {
+    padding-top: 8px;
+  }
 }
 
 .teamCell {
