@@ -1,4 +1,5 @@
 import { createSignal, Show, useContext } from 'solid-js'
+
 import { GameContext } from '../../context'
 import { SelectedTeam } from './SelectedTeam.tsx'
 import { ScoreTable } from './table/ScoreTable.tsx'

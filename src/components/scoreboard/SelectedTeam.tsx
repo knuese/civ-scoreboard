@@ -1,4 +1,5 @@
 import type { Component } from 'solid-js'
+
 import type { Team } from '../../types'
 import { NationTag } from './NationTag.tsx'
 

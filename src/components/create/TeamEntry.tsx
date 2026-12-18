@@ -1,8 +1,9 @@
-import { NATIONS } from '../../data'
 import { type Accessor, type Component, For } from 'solid-js'
 
-import styles from './CreateGame.module.css'
+import { NATIONS } from '../../data'
 import type { NewTeam } from '../../types'
+
+import styles from './CreateGame.module.css'
 
 interface TeamEntryProps {
   onChange: (

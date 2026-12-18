@@ -1,4 +1,5 @@
 import { createContext, type StoreSetter } from 'solid-js'
+
 import type { Team } from '../types'
 
 export interface Game {

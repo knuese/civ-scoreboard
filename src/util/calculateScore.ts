@@ -1,4 +1,5 @@
 import { useContext } from 'solid-js'
+
 import { GameContext } from '../context'
 
 export const calculateScore = (teamId: string) => {

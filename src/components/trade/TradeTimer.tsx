@@ -2,8 +2,9 @@ import dayjs from 'dayjs'
 import duration from 'dayjs/plugin/duration'
 import { createSignal, Show } from 'solid-js'
 
-import styles from './TradeTimer.module.css'
 import { ALARM } from './alarm.ts'
+
+import styles from './TradeTimer.module.css'
 
 dayjs.extend(duration)
 

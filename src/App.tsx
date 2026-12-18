@@ -1,15 +1,17 @@
 import './index.css'
-import styles from './App.module.css'
-import { createSignal, createStore, Match, Show, Switch } from 'solid-js'
 import {
   TbOutlineArrowsMaximize,
   TbOutlineArrowsMinimize
 } from 'solid-icons/tb'
+import { createSignal, createStore, Match, Show, Switch } from 'solid-js'
+
+import { CreateGame } from './components/create/CreateGame.tsx'
 import { Scoreboard } from './components/scoreboard/Scoreboard.tsx'
 import { TradeTimer } from './components/trade/TradeTimer.tsx'
 import { type Game, GameContext } from './context'
-import { CreateGame } from './components/create/CreateGame.tsx'
 import { MOCK_GAME } from './mockGame.ts'
+
+import styles from './App.module.css'
 
 enum Tab {
   Scores,

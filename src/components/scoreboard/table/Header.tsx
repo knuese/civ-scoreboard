@@ -1,6 +1,7 @@
-import { type Accessor, type Component, type Setter, Show } from 'solid-js'
-import type { SortCol, SortDir } from './ScoreTable.tsx'
 import { FaSolidCaretDown, FaSolidCaretUp } from 'solid-icons/fa'
+import { type Accessor, type Component, type Setter, Show } from 'solid-js'
+
+import type { SortCol, SortDir } from './ScoreTable.tsx'
 
 import styles from './ScoreTable.module.css'
 

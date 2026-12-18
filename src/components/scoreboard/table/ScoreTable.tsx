@@ -1,4 +1,4 @@
-import styles from './ScoreTable.module.css'
+import { orderBy } from 'es-toolkit'
 import {
   type Component,
   createMemo,
@@ -6,13 +6,15 @@ import {
   For,
   type Setter
 } from 'solid-js'
-import { NationTag } from '../NationTag.tsx'
-import { calculateScore } from '../../../util/calculateScore.ts'
-import type { Team } from '../../../types'
-import { TableInput } from './TableInput.tsx'
+
 import type { Game, TeamData } from '../../../context/GameContext.tsx'
-import { orderBy } from 'es-toolkit'
+import type { Team } from '../../../types'
+import { calculateScore } from '../../../util/calculateScore.ts'
+import { NationTag } from '../NationTag.tsx'
 import { Header } from './Header.tsx'
+import { TableInput } from './TableInput.tsx'
+
+import styles from './ScoreTable.module.css'
 
 interface ScoreTableProps {
   setSelectedTeam: Setter<string | undefined>

@@ -1,4 +1,5 @@
 import { type Component, useContext } from 'solid-js'
+
 import { GameContext, type TeamData } from '../../../context/GameContext.tsx'
 import type { Team } from '../../../types'
 

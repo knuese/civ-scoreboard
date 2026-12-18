@@ -3,6 +3,8 @@
   "semi": false,
   "printWidth": 80,
   "singleQuote": true,
+  "sortImports": true,
+  "sortPackageJson": true,
   "trailingComma": "none",
   "ignorePatterns": ["node_modules"]
 }

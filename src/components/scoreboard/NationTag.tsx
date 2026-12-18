@@ -1,7 +1,9 @@
-import type { Component } from 'solid-js'
-import styles from './Scoreboard.module.css'
 import { FaSolidSquare } from 'solid-icons/fa'
+import type { Component } from 'solid-js'
+
 import type { Nation } from '../../data'
+
+import styles from './Scoreboard.module.css'
 
 interface NationTagProps {
   nation: Nation

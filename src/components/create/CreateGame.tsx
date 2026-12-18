@@ -7,11 +7,12 @@ import {
   type Setter,
   Switch
 } from 'solid-js'
-import type { Game } from '../../context/GameContext.tsx'
 
-import styles from './CreateGame.module.css'
+import type { Game } from '../../context'
 import type { NewTeam, Team } from '../../types'
 import { TeamEntry } from './TeamEntry.tsx'
+
+import styles from './CreateGame.module.css'
 
 interface CreateGameProps {
   setGame: Setter<Game | null>
