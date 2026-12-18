@@ -1,4 +1,5 @@
 import './index.css'
+import { isEmptyObject } from 'es-toolkit'
 import {
   TbOutlineArrowsMaximize,
   TbOutlineArrowsMinimize
@@ -35,7 +36,10 @@ export default function App() {
       >
         <div class={styles.appContainer}>
           <h4 class={styles.title}>Advanced Civilization Scoreboard</h4>
-          <Show when={game} fallback={<CreateGame setGame={setGame} />}>
+          <Show
+            when={!isEmptyObject(game)}
+            fallback={<CreateGame setGame={setGame} />}
+          >
             <GameContext value={{ game, updateGame: setGame }}>
               <Show when={tab() === Tab.Scores}>
                 <span class={styles.minimize} onClick={() => setOpen(false)}>

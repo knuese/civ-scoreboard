@@ -44,11 +44,14 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
 
   const startGame = () => {
     if (teams.every((tm): tm is Team => !!tm.nation && !!tm.playerName)) {
-      const teamData = Object.fromEntries(
-        teams.map((tm) => [tm.id, { population: 0, cities: 0, ast: 0 }])
+      props.setGame(() =>
+        Object.fromEntries(
+          teams.map((tm) => [
+            tm.id,
+            { ...tm, score: { population: 0, cities: 0, ast: 0 } }
+          ])
+        )
       )
-
-      props.setGame({ teams, teamData })
     }
   }
 
@@ -80,7 +83,7 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
                   team={t}
                   teams={teams}
                   onChange={updateTeam}
-                  onRemove={(id: string) =>
+                  onRemove={(id) =>
                     setTeams((prev) => prev.filter((tm) => tm.id !== id))
                   }
                 />

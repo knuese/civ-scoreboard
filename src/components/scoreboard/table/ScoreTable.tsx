@@ -4,11 +4,12 @@ import {
   createMemo,
   createSignal,
   For,
-  type Setter
+  type Setter,
+  useContext
 } from 'solid-js'
 
-import type { Game, TeamData } from '../../../context/GameContext.tsx'
-import type { Team } from '../../../types'
+import type { Score } from '../../../context'
+import { GameContext } from '../../../context'
 import { calculateScore } from '../../../util/calculateScore.ts'
 import { NationTag } from '../NationTag.tsx'
 import { Header } from './Header.tsx'
@@ -18,14 +19,13 @@ import styles from './ScoreTable.module.css'
 
 interface ScoreTableProps {
   setSelectedTeam: Setter<string | undefined>
-  teams: Team[]
-  teamData: Game['teamData']
 }
 
-export type SortCol = keyof TeamData | 'score'
+export type SortCol = keyof Score | 'totalScore'
 export type SortDir = 'asc' | 'desc'
 
 export const ScoreTable: Component<ScoreTableProps> = (props) => {
+  const { game } = useContext(GameContext)
   const [sortBy, setSortBy] = createSignal<SortCol>()
   const [sortDir, setSortDir] = createSignal<SortDir>()
 
@@ -33,16 +33,16 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
     const by = sortBy()
     const dir = sortDir()
 
-    let teams = props.teams.map((tm) => ({
+    let teams = Object.values(game).map((tm) => ({
       ...tm,
-      score: calculateScore(tm.id)
+      totalScore: calculateScore(tm.id)
     }))
 
     if (by && dir) {
-      if (by === 'score') {
+      if (by === 'totalScore') {
         teams = orderBy(teams, ['score'], [dir])
       } else {
-        teams = orderBy(teams, [(tm) => props.teamData[tm.id][by]], [dir])
+        teams = orderBy(teams, [(tm) => tm.score[by]], [dir])
       }
     } else {
       teams = orderBy(teams, [(tm) => tm.nation.astOrder], ['asc'])
@@ -80,7 +80,7 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
             setSortDir={setSortDir}
           />
           <Header
-            key="score"
+            key="totalScore"
             sortBy={sortBy}
             setSortBy={setSortBy}
             sortDir={sortDir}
@@ -99,14 +99,14 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
                 </div>
               </td>
               <td>
-                <TableInput id="population" team={tm} />
+                <TableInput key="population" team={tm} />
               </td>
               <td>
-                <TableInput id="cities" team={tm} />
+                <TableInput key="cities" team={tm} />
               </td>
               <td>0</td>
               <td>
-                <TableInput id="ast" team={tm} />
+                <TableInput key="ast" team={tm} />
               </td>
               <td>
                 <b>{calculateScore(tm.id)}</b>

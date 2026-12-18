@@ -1,1 +1,1 @@
-export { GameContext, type Game } from './GameContext'
+export { GameContext, type Game, type Score } from './GameContext'

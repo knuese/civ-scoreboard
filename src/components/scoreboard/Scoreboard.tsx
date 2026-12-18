@@ -12,15 +12,9 @@ export const Scoreboard = () => {
 
   return (
     <div class={`tab-content ${styles.scoreboard}`}>
-      <ScoreTable
-        setSelectedTeam={setSelectedTeam}
-        teams={game.teams}
-        teamData={game.teamData}
-      />
+      <ScoreTable setSelectedTeam={setSelectedTeam} />
       <Show when={selectedTeam()}>
-        {(tmId) => (
-          <SelectedTeam team={game.teams.find((tm) => tm.id === tmId())!} />
-        )}
+        {(tmId) => <SelectedTeam team={game[tmId()]} />}
       </Show>
     </div>
   )

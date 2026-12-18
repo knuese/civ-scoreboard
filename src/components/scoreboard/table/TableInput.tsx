@@ -1,14 +1,14 @@
 import { type Component, useContext } from 'solid-js'
 
-import { GameContext, type TeamData } from '../../../context/GameContext.tsx'
+import { GameContext, type Score } from '../../../context'
 import type { Team } from '../../../types'
 
 interface TableInputProps {
-  id: keyof TeamData
+  key: keyof Score
   team: Team
 }
 
-const INPUT_MAX: Record<keyof TeamData, number> = {
+const INPUT_MAX: Record<keyof Score, number> = {
   population: 55,
   cities: 9,
   ast: 16
@@ -19,22 +19,20 @@ export const TableInput: Component<TableInputProps> = (props) => {
 
   return (
     <input
-      id={`${props.team.id}-${props.id}-input`}
+      id={`${props.team.id}-${props.key}-input`}
       type="number"
       min={0}
-      max={INPUT_MAX[props.id]}
-      value={game.teamData[props.team.id]?.[props.id] ?? 0}
-      onClick={(e) => {
-        e.stopPropagation()
-      }}
+      max={INPUT_MAX[props.key]}
+      value={game[props.team.id].score[props.key] ?? 0}
+      onClick={(e) => e.stopPropagation()}
       onChange={(e) => {
         const value = Math.min(
           Number(e.currentTarget.value),
-          INPUT_MAX[props.id]
+          INPUT_MAX[props.key]
         )
 
         updateGame((prev) => {
-          prev.teamData[props.team.id][props.id] = value
+          prev[props.team.id].score[props.key] = value
         })
       }}
     />
