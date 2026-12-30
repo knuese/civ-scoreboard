@@ -7,9 +7,9 @@ export enum CardCategory {
 }
 
 export const CATEGORY_COLORS: Record<CardCategory, string> = {
-  [CardCategory.Arts]: '',
-  [CardCategory.Civics]: '',
-  [CardCategory.Crafts]: '',
-  [CardCategory.Religion]: '',
-  [CardCategory.Sciences]: ''
+  [CardCategory.Arts]: '#00a0f0',
+  [CardCategory.Civics]: '#ff0000',
+  [CardCategory.Crafts]: '#f0b400',
+  [CardCategory.Religion]: '#f5ef07',
+  [CardCategory.Sciences]: '#66c91d'
 }
