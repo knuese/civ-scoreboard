@@ -7,47 +7,47 @@ export interface Nation {
 export const NATIONS: Nation[] = [
   {
     name: 'Africa',
-    color: '#965A55',
+    color: '#ba6029',
     astOrder: 1
   },
   {
     name: 'Italy',
-    color: '#E55D8B',
+    color: '#fc0000',
     astOrder: 2
   },
   {
     name: 'Illyria',
-    color: '#F5F078',
+    color: '#f5ef07',
     astOrder: 3
   },
   {
     name: 'Thrace',
-    color: '#56796A',
+    color: '#43b11e',
     astOrder: 4
   },
   {
     name: 'Crete',
-    color: '#99B987',
+    color: '#66c91d',
     astOrder: 5
   },
   {
     name: 'Asia',
-    color: '#D8948F',
+    color: '#f39233',
     astOrder: 6
   },
   {
     name: 'Assyria',
-    color: '#527B9E',
+    color: '#3db9d1',
     astOrder: 7
   },
   {
     name: 'Babylon',
-    color: '#B0CDC3',
+    color: '#91f5f4',
     astOrder: 8
   },
   {
     name: 'Egypt',
-    color: '#EBE0D1',
+    color: '#d4c689',
     astOrder: 9
   }
 ]
