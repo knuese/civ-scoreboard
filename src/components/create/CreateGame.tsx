@@ -48,7 +48,7 @@ export const CreateGame: Component<CreateGameProps> = (props) => {
         Object.fromEntries(
           teams.map((tm) => [
             tm.id,
-            { ...tm, score: { population: 0, cities: 0, ast: 0 } }
+            { ...tm, score: { population: 0, cities: 0, cards: [], ast: 0 } }
           ])
         )
       )

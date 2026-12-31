@@ -1,11 +1,11 @@
 import { createContext, type StoreSetter } from 'solid-js'
 
-import { CivCard } from '../data'
+import { Card } from '../data'
 import type { Team } from '../types'
 
 export interface Score {
   population: number
-  cards: CivCard[]
+  cards: Card[]
   cities: number
   ast: number
 }

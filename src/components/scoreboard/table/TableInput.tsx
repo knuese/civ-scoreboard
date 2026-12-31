@@ -3,12 +3,14 @@ import { type Component, useContext } from 'solid-js'
 import { GameContext, type Score } from '../../../context'
 import type { Team } from '../../../types'
 
+type Key = keyof Omit<Score, 'cards'>
+
 interface TableInputProps {
-  key: keyof Score
+  key: Key
   team: Team
 }
 
-const INPUT_MAX: Record<keyof Score, number> = {
+const INPUT_MAX: Record<Key, number> = {
   population: 55,
   cities: 9,
   ast: 16

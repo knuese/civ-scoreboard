@@ -1,2 +1,2 @@
-export { CardCategory, CivCard, CIV_CARDS, type TCivCard } from './cards'
+export { CardCategory, Card, CIV_CARDS, type CardConfig } from './cards'
 export { NATIONS, type Nation } from './nations.ts'

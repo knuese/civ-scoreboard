@@ -1,6 +1,6 @@
 import { CardCategory } from './category.ts'
 
-export enum CivCard {
+export enum Card {
   Agriculture = 'agriculture',
   Architecture = 'architecture',
   Astronomy = 'astronomy',
@@ -27,345 +27,370 @@ export enum CivCard {
   Theology = 'theology'
 }
 
-export interface TCivCard {
+export interface CardConfig {
+  id: Card
   name: string
   categories: CardCategory[]
   cost: number
-  credits: Partial<Record<CivCard, number>>
-  prerequisites: CivCard[]
+  credits: Partial<Record<Card, number>>
+  prerequisites: Card[]
 }
 
-export const CIV_CARDS: Record<CivCard, TCivCard> = {
-  [CivCard.Agriculture]: {
+export const CIV_CARDS: Record<Card, CardConfig> = {
+  [Card.Agriculture]: {
+    id: Card.Agriculture,
     name: 'Agriculture',
     categories: [CardCategory.Crafts],
     cost: 110,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10
     },
     prerequisites: []
   },
-  [CivCard.Architecture]: {
+  [Card.Architecture]: {
+    id: Card.Architecture,
     name: 'Architecture',
     categories: [CardCategory.Arts],
     cost: 120,
     credits: {
-      [CivCard.Mathematics]: 5,
-      [CivCard.DramaAndPoetry]: 5,
-      [CivCard.Music]: 5,
-      [CivCard.Literacy]: 5,
-      [CivCard.Mysticism]: 5
+      [Card.Mathematics]: 5,
+      [Card.DramaAndPoetry]: 5,
+      [Card.Music]: 5,
+      [Card.Literacy]: 5,
+      [Card.Mysticism]: 5
     },
     prerequisites: []
   },
-  [CivCard.Astronomy]: {
+  [Card.Astronomy]: {
+    id: Card.Astronomy,
     name: 'Astronomy',
     categories: [CardCategory.Sciences],
     cost: 80,
     credits: {
-      [CivCard.Engineering]: 20,
-      [CivCard.Coinage]: 20,
-      [CivCard.Medicine]: 20,
-      [CivCard.Mathematics]: 20
+      [Card.Engineering]: 20,
+      [Card.Coinage]: 20,
+      [Card.Medicine]: 20,
+      [Card.Mathematics]: 20
     },
     prerequisites: []
   },
-  [CivCard.ClothMaking]: {
+  [Card.ClothMaking]: {
+    id: Card.ClothMaking,
     name: 'Cloth Making',
     categories: [CardCategory.Crafts],
     cost: 45,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10
+      [Card.Pottery]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10
     },
     prerequisites: []
   },
-  [CivCard.Coinage]: {
+  [Card.Coinage]: {
+    id: Card.Coinage,
     name: 'Coinage',
     categories: [CardCategory.Sciences],
     cost: 110,
     credits: {
-      [CivCard.Engineering]: 20,
-      [CivCard.Astronomy]: 20,
-      [CivCard.Medicine]: 20,
-      [CivCard.Mathematics]: 20
+      [Card.Engineering]: 20,
+      [Card.Astronomy]: 20,
+      [Card.Medicine]: 20,
+      [Card.Mathematics]: 20
     },
     prerequisites: []
   },
-  [CivCard.Deism]: {
+  [Card.Deism]: {
+    id: Card.Deism,
     name: 'Deism',
     categories: [CardCategory.Religion],
     cost: 80,
     credits: {
-      [CivCard.Mysticism]: 15
+      [Card.Mysticism]: 15
     },
     prerequisites: []
   },
-  [CivCard.Democracy]: {
+  [Card.Democracy]: {
+    id: Card.Democracy,
     name: 'Democracy',
     categories: [CardCategory.Civics],
     cost: 200,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10,
-      [CivCard.DramaAndPoetry]: 10,
-      [CivCard.Music]: 10,
-      [CivCard.Architecture]: 10,
-      [CivCard.Literacy]: 25
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10,
+      [Card.DramaAndPoetry]: 10,
+      [Card.Music]: 10,
+      [Card.Architecture]: 10,
+      [Card.Literacy]: 25
     },
-    prerequisites: [CivCard.Law]
+    prerequisites: [Card.Law]
   },
-  [CivCard.DramaAndPoetry]: {
+  [Card.DramaAndPoetry]: {
+    id: Card.DramaAndPoetry,
     name: 'Drama and Poetry',
     categories: [CardCategory.Arts],
     cost: 60,
     credits: {
-      [CivCard.Mathematics]: 5,
-      [CivCard.Architecture]: 5,
-      [CivCard.Music]: 5,
-      [CivCard.Literacy]: 5,
-      [CivCard.Mysticism]: 5
+      [Card.Mathematics]: 5,
+      [Card.Architecture]: 5,
+      [Card.Music]: 5,
+      [Card.Literacy]: 5,
+      [Card.Mysticism]: 5
     },
     prerequisites: []
   },
-  [CivCard.Engineering]: {
+  [Card.Engineering]: {
+    id: Card.Engineering,
     name: 'Engineering',
     categories: [CardCategory.Crafts, CardCategory.Sciences],
     cost: 140,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Astronomy]: 20,
-      [CivCard.Coinage]: 20,
-      [CivCard.Medicine]: 20,
-      [CivCard.Mathematics]: 20
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Astronomy]: 20,
+      [Card.Coinage]: 20,
+      [Card.Medicine]: 20,
+      [Card.Mathematics]: 20
     },
     prerequisites: []
   },
-  [CivCard.Enlightenment]: {
+  [Card.Enlightenment]: {
+    id: Card.Enlightenment,
     name: 'Enlightenment',
     categories: [CardCategory.Religion],
     cost: 150,
     credits: {
-      [CivCard.Mathematics]: 10,
-      [CivCard.DramaAndPoetry]: 10,
-      [CivCard.Music]: 10,
-      [CivCard.Architecture]: 10,
-      [CivCard.Literacy]: 10,
-      [CivCard.Mysticism]: 15,
-      [CivCard.Deism]: 15
+      [Card.Mathematics]: 10,
+      [Card.DramaAndPoetry]: 10,
+      [Card.Music]: 10,
+      [Card.Architecture]: 10,
+      [Card.Literacy]: 10,
+      [Card.Mysticism]: 15,
+      [Card.Deism]: 15
     },
     prerequisites: []
   },
-  [CivCard.Law]: {
+  [Card.Law]: {
+    id: Card.Law,
     name: 'Law',
     categories: [CardCategory.Civics],
     cost: 170,
     credits: {
-      [CivCard.Mathematics]: 5,
-      [CivCard.DramaAndPoetry]: 5,
-      [CivCard.Music]: 5,
-      [CivCard.Architecture]: 15,
-      [CivCard.Literacy]: 25
+      [Card.Mathematics]: 5,
+      [Card.DramaAndPoetry]: 5,
+      [Card.Music]: 5,
+      [Card.Architecture]: 15,
+      [Card.Literacy]: 25
     },
     prerequisites: []
   },
-  [CivCard.Literacy]: {
+  [Card.Literacy]: {
+    id: Card.Literacy,
     name: 'Literacy',
     categories: [CardCategory.Arts, CardCategory.Civics],
     cost: 110,
     credits: {
-      [CivCard.Mathematics]: 5,
-      [CivCard.DramaAndPoetry]: 20,
-      [CivCard.Music]: 5,
-      [CivCard.Architecture]: 5,
-      [CivCard.Mysticism]: 5
+      [Card.Mathematics]: 5,
+      [Card.DramaAndPoetry]: 20,
+      [Card.Music]: 5,
+      [Card.Architecture]: 5,
+      [Card.Mysticism]: 5
     },
     prerequisites: []
   },
-  [CivCard.Mathematics]: {
+  [Card.Mathematics]: {
+    id: Card.Mathematics,
     name: 'Mathematics',
     categories: [CardCategory.Sciences, CardCategory.Arts],
     cost: 230,
     credits: {
-      [CivCard.Engineering]: 20,
-      [CivCard.Astronomy]: 20,
-      [CivCard.Coinage]: 20,
-      [CivCard.Medicine]: 20,
-      [CivCard.DramaAndPoetry]: 5,
-      [CivCard.Music]: 20,
-      [CivCard.Architecture]: 5,
-      [CivCard.Literacy]: 5,
-      [CivCard.Mysticism]: 5
+      [Card.Engineering]: 20,
+      [Card.Astronomy]: 20,
+      [Card.Coinage]: 20,
+      [Card.Medicine]: 20,
+      [Card.DramaAndPoetry]: 5,
+      [Card.Music]: 20,
+      [Card.Architecture]: 5,
+      [Card.Literacy]: 5,
+      [Card.Mysticism]: 5
     },
     prerequisites: []
   },
-  [CivCard.Medicine]: {
+  [Card.Medicine]: {
+    id: Card.Medicine,
     name: 'Medicine',
     categories: [CardCategory.Sciences],
     cost: 140,
     credits: {
-      [CivCard.Engineering]: 20,
-      [CivCard.Coinage]: 20,
-      [CivCard.Astronomy]: 20,
-      [CivCard.Mathematics]: 20
+      [Card.Engineering]: 20,
+      [Card.Coinage]: 20,
+      [Card.Astronomy]: 20,
+      [Card.Mathematics]: 20
     },
     prerequisites: []
   },
-  [CivCard.Metalworking]: {
+  [Card.Metalworking]: {
+    id: Card.Metalworking,
     name: 'Metalworking',
     categories: [CardCategory.Crafts],
     cost: 80,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10
     },
     prerequisites: []
   },
-  [CivCard.Military]: {
+  [Card.Military]: {
+    id: Card.Military,
     name: 'Military',
     categories: [CardCategory.Civics],
     cost: 180,
     credits: {
-      [CivCard.Metalworking]: 20
+      [Card.Metalworking]: 20
     },
     prerequisites: []
   },
-  [CivCard.Mining]: {
+  [Card.Mining]: {
+    id: Card.Mining,
     name: 'Mining',
     categories: [CardCategory.Crafts],
     cost: 180,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Engineering]: 10
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Engineering]: 10
     },
-    prerequisites: [CivCard.Engineering]
+    prerequisites: [Card.Engineering]
   },
-  [CivCard.Monotheism]: {
+  [Card.Monotheism]: {
+    id: Card.Monotheism,
     name: 'Monotheism',
     categories: [CardCategory.Religion],
     cost: 220,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10,
-      [CivCard.Mysticism]: 15,
-      [CivCard.Deism]: 15,
-      [CivCard.Enlightenment]: 15
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10,
+      [Card.Mysticism]: 15,
+      [Card.Deism]: 15,
+      [Card.Enlightenment]: 15
     },
-    prerequisites: [CivCard.Enlightenment]
+    prerequisites: [Card.Enlightenment]
   },
-  [CivCard.Music]: {
+  [Card.Music]: {
+    id: Card.Music,
     name: 'Music',
     categories: [CardCategory.Arts],
     cost: 60,
     credits: {
-      [CivCard.Mathematics]: 5,
-      [CivCard.DramaAndPoetry]: 5,
-      [CivCard.Architecture]: 5,
-      [CivCard.Literacy]: 5,
-      [CivCard.Mysticism]: 5
+      [Card.Mathematics]: 5,
+      [Card.DramaAndPoetry]: 5,
+      [Card.Architecture]: 5,
+      [Card.Literacy]: 5,
+      [Card.Mysticism]: 5
     },
     prerequisites: []
   },
-  [CivCard.Mysticism]: {
+  [Card.Mysticism]: {
+    id: Card.Mysticism,
     name: 'Mysticism',
     categories: [CardCategory.Religion, CardCategory.Arts],
     cost: 50,
     credits: {
-      [CivCard.Mathematics]: 5,
-      [CivCard.DramaAndPoetry]: 5,
-      [CivCard.Architecture]: 5,
-      [CivCard.Literacy]: 5,
-      [CivCard.Music]: 5
+      [Card.Mathematics]: 5,
+      [Card.DramaAndPoetry]: 5,
+      [Card.Architecture]: 5,
+      [Card.Literacy]: 5,
+      [Card.Music]: 5
     },
     prerequisites: []
   },
-  [CivCard.Philosophy]: {
+  [Card.Philosophy]: {
+    id: Card.Philosophy,
     name: 'Philosophy',
     categories: [CardCategory.Civics],
     cost: 240,
     credits: {
-      [CivCard.Engineering]: 20,
-      [CivCard.Coinage]: 20,
-      [CivCard.Astronomy]: 20,
-      [CivCard.Medicine]: 20,
-      [CivCard.Mathematics]: 25,
-      [CivCard.Music]: 20,
-      [CivCard.Literacy]: 25
+      [Card.Engineering]: 20,
+      [Card.Coinage]: 20,
+      [Card.Astronomy]: 20,
+      [Card.Medicine]: 20,
+      [Card.Mathematics]: 25,
+      [Card.Music]: 20,
+      [Card.Literacy]: 25
     },
-    prerequisites: [CivCard.Law]
+    prerequisites: [Card.Law]
   },
-  [CivCard.Pottery]: {
+  [Card.Pottery]: {
+    id: Card.Pottery,
     name: 'Pottery',
     categories: [CardCategory.Crafts],
     cost: 45,
     credits: {
-      [CivCard.Agriculture]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Roadbuilding]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10
+      [Card.Agriculture]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Roadbuilding]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10
     },
     prerequisites: []
   },
-  [CivCard.Roadbuilding]: {
+  [Card.Roadbuilding]: {
+    id: Card.Roadbuilding,
     name: 'Roadbuilding',
     categories: [CardCategory.Crafts],
     cost: 140,
     credits: {
-      [CivCard.Pottery]: 10,
-      [CivCard.ClothMaking]: 10,
-      [CivCard.Metalworking]: 10,
-      [CivCard.Agriculture]: 10,
-      [CivCard.Mining]: 10,
-      [CivCard.Engineering]: 10
+      [Card.Pottery]: 10,
+      [Card.ClothMaking]: 10,
+      [Card.Metalworking]: 10,
+      [Card.Agriculture]: 10,
+      [Card.Mining]: 10,
+      [Card.Engineering]: 10
     },
-    prerequisites: [CivCard.Engineering]
+    prerequisites: [Card.Engineering]
   },
-  [CivCard.Theology]: {
+  [Card.Theology]: {
+    id: Card.Theology,
     name: 'Theology',
     categories: [CardCategory.Religion],
     cost: 250,
     credits: {
-      [CivCard.Engineering]: 20,
-      [CivCard.Astronomy]: 20,
-      [CivCard.Coinage]: 20,
-      [CivCard.Medicine]: 20,
-      [CivCard.Mathematics]: 25,
-      [CivCard.Mysticism]: 15,
-      [CivCard.Deism]: 15,
-      [CivCard.Enlightenment]: 15
+      [Card.Engineering]: 20,
+      [Card.Astronomy]: 20,
+      [Card.Coinage]: 20,
+      [Card.Medicine]: 20,
+      [Card.Mathematics]: 25,
+      [Card.Mysticism]: 15,
+      [Card.Deism]: 15,
+      [Card.Enlightenment]: 15
     },
-    prerequisites: [CivCard.Enlightenment]
+    prerequisites: [Card.Enlightenment]
   }
 }
