@@ -28,19 +28,19 @@ const CATEGORY_SORT: number[] = [
 export const CivCards: Component<CivCardsProps> = (props) => {
   const { game, updateGame } = useContext(GameContext)
 
+  const ownedCards = () => game[props.teamId()].score.cards
+
   const cards = createMemo(() => {
     const grouped = groupBy(Object.values(CIV_CARDS), (c) => c.categories[0])
     const sortedByCategory = sortBy(Object.entries(grouped), [
       ([cat]) => CATEGORY_SORT.indexOf(Number(cat))
     ])
 
-    const playerCards = game[props.teamId()].score.cards
-
     return sortedByCategory.map(([, grp]) =>
       grp.map((c) => ({
         ...c,
-        purchased: playerCards.includes(c.id),
-        disabled: c.prerequisites.some((p) => !playerCards.includes(p))
+        purchased: ownedCards().includes(c.id),
+        disabled: c.prerequisites.some((p) => !ownedCards().includes(p))
       }))
     )
   })
@@ -70,6 +70,7 @@ export const CivCards: Component<CivCardsProps> = (props) => {
                   config={c}
                   disabled={c.disabled}
                   purchased={c.purchased}
+                  ownedCards={ownedCards()}
                   onClick={() => toggleCard(c.id)}
                 />
               )}
