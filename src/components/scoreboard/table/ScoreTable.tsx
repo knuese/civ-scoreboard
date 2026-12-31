@@ -21,7 +21,7 @@ interface ScoreTableProps {
   setSelectedTeam: Setter<string | undefined>
 }
 
-export type SortCol = keyof Score | 'totalScore'
+export type SortCol = keyof Score | 'total'
 export type SortDir = 'asc' | 'desc'
 
 export const ScoreTable: Component<ScoreTableProps> = (props) => {
@@ -33,14 +33,14 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
     const by = sortBy()
     const dir = sortDir()
 
-    let teams = Object.values(game).map((tm) => ({
-      ...tm,
-      totalScore: calculateScore(tm.id)
-    }))
+    let teams = Object.values(game).map((tm) => {
+      const score = calculateScore(tm.id)
+      return { ...tm, cards: score.cards, total: score.total }
+    })
 
     if (by && dir) {
-      if (by === 'totalScore') {
-        teams = orderBy(teams, ['score'], [dir])
+      if (by === 'cards' || by === 'total') {
+        teams = orderBy(teams, [by], [dir])
       } else {
         teams = orderBy(teams, [(tm) => tm.score[by]], [dir])
       }
@@ -56,7 +56,6 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
       <thead>
         <tr>
           <th></th>
-          {/* TODO make cards sortable */}
           <Header
             key="population"
             sortBy={sortBy}
@@ -71,7 +70,13 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
             sortDir={sortDir}
             setSortDir={setSortDir}
           />
-          <th>CARDS</th>
+          <Header
+            key="cards"
+            sortBy={sortBy}
+            setSortBy={setSortBy}
+            sortDir={sortDir}
+            setSortDir={setSortDir}
+          />
           <Header
             key="ast"
             sortBy={sortBy}
@@ -80,7 +85,7 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
             setSortDir={setSortDir}
           />
           <Header
-            key="totalScore"
+            key="total"
             sortBy={sortBy}
             setSortBy={setSortBy}
             sortDir={sortDir}
@@ -90,29 +95,33 @@ export const ScoreTable: Component<ScoreTableProps> = (props) => {
       </thead>
       <tbody>
         <For each={sortedTeams()}>
-          {(tm) => (
-            <tr onClick={() => props.setSelectedTeam(tm.id)}>
-              <td>
-                <div class={styles.teamCell}>
-                  <NationTag nation={tm.nation} size={20} />
-                  <span class={styles.player}>{tm.playerName}</span>
-                </div>
-              </td>
-              <td>
-                <TableInput key="population" team={tm} />
-              </td>
-              <td>
-                <TableInput key="cities" team={tm} />
-              </td>
-              <td>0</td>
-              <td>
-                <TableInput key="ast" team={tm} />
-              </td>
-              <td>
-                <b>{calculateScore(tm.id)}</b>
-              </td>
-            </tr>
-          )}
+          {(tm) => {
+            const score = calculateScore(tm.id)
+
+            return (
+              <tr onClick={() => props.setSelectedTeam(tm.id)}>
+                <td>
+                  <div class={styles.teamCell}>
+                    <NationTag nation={tm.nation} size={20} />
+                    <span class={styles.player}>{tm.playerName}</span>
+                  </div>
+                </td>
+                <td>
+                  <TableInput key="population" team={tm} />
+                </td>
+                <td>
+                  <TableInput key="cities" team={tm} />
+                </td>
+                <td>{score.cards}</td>
+                <td>
+                  <TableInput key="ast" team={tm} />
+                </td>
+                <td>
+                  <b>{score.total}</b>
+                </td>
+              </tr>
+            )
+          }}
         </For>
       </tbody>
     </table>

@@ -1,7 +1,8 @@
 import { createSignal, Show, useContext } from 'solid-js'
 
 import { GameContext } from '../../context'
-import { SelectedTeam } from './SelectedTeam.tsx'
+import { CivCards } from './cards/CivCards.tsx'
+import { NationTag } from './NationTag.tsx'
 import { ScoreTable } from './table/ScoreTable.tsx'
 
 import styles from './Scoreboard.module.css'
@@ -14,7 +15,12 @@ export const Scoreboard = () => {
     <div class={`tab-content ${styles.scoreboard}`}>
       <ScoreTable setSelectedTeam={setSelectedTeam} />
       <Show when={selectedTeam()}>
-        {(tmId) => <SelectedTeam team={game[tmId()]} />}
+        {(tmId) => (
+          <div class={styles.selectedTeam}>
+            <NationTag nation={game[tmId()].nation} size={32} />{' '}
+            <CivCards teamId={tmId} />
+          </div>
+        )}
       </Show>
     </div>
   )

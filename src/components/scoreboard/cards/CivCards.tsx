@@ -1,13 +1,20 @@
-import { groupBy, sortBy } from 'es-toolkit'
-import { type Component, createMemo, For } from 'solid-js'
+import { groupBy, sortBy, xor } from 'es-toolkit'
+import {
+  type Accessor,
+  type Component,
+  createMemo,
+  For,
+  useContext
+} from 'solid-js'
 
+import { GameContext } from '../../../context'
 import { Card, CardCategory, CIV_CARDS } from '../../../data'
 import { CivCard } from './CivCard.tsx'
 
 import styles from './CivCards.module.css'
 
 interface CivCardsProps {
-  playerCards: Card[]
+  teamId: Accessor<string>
 }
 
 const CATEGORY_SORT: number[] = [
@@ -19,16 +26,38 @@ const CATEGORY_SORT: number[] = [
 ]
 
 export const CivCards: Component<CivCardsProps> = (props) => {
+  const { game, updateGame } = useContext(GameContext)
+
   const cards = createMemo(() => {
     const grouped = groupBy(Object.values(CIV_CARDS), (c) => c.categories[0])
     const sortedByCategory = sortBy(Object.entries(grouped), [
       ([cat]) => CATEGORY_SORT.indexOf(Number(cat))
     ])
 
+    const playerCards = game[props.teamId()].score.cards
+
     return sortedByCategory.map(([, grp]) =>
-      grp.map((c) => ({ ...c, purchased: props.playerCards.includes(c.id) }))
+      grp.map((c) => ({
+        ...c,
+        purchased: playerCards.includes(c.id),
+        disabled: c.prerequisites.some((p) => !playerCards.includes(p))
+      }))
     )
   })
+
+  const toggleCard = (c: Card) => {
+    const teamId = props.teamId()
+
+    updateGame((prev) => {
+      const curCards = prev[teamId].score.cards
+      const newCards = xor(curCards, [c])
+
+      // ensure all prerequisites are still met
+      prev[teamId].score.cards = newCards.filter((n) =>
+        CIV_CARDS[n].prerequisites.every((p) => newCards.includes(p))
+      )
+    })
+  }
 
   return (
     <div>
@@ -39,8 +68,9 @@ export const CivCards: Component<CivCardsProps> = (props) => {
               {(c) => (
                 <CivCard
                   config={c}
-                  purchased={false}
-                  playerCards={props.playerCards}
+                  disabled={c.disabled}
+                  purchased={c.purchased}
+                  onClick={() => toggleCard(c.id)}
                 />
               )}
             </For>
