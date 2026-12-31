@@ -1,3 +1,4 @@
+import { FaSolidClose } from 'solid-icons/fa'
 import { createSignal, Show, useContext } from 'solid-js'
 
 import { GameContext } from '../../context'
@@ -17,7 +18,16 @@ export const Scoreboard = () => {
       <Show when={selectedTeam()}>
         {(tmId) => (
           <div class={styles.selectedTeam}>
-            <NationTag nation={game[tmId()].nation} size={32} />{' '}
+            <div class={styles.header}>
+              <span
+                class={styles.closeTeam}
+                title="Close"
+                onClick={() => setSelectedTeam()}
+              >
+                <FaSolidClose />
+              </span>
+              <NationTag nation={game[tmId()].nation} size={32} />
+            </div>
             <CivCards teamId={tmId} />
           </div>
         )}
