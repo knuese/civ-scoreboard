@@ -7,6 +7,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "build": "npx vite build",
+    "deploy": "git subtree push --prefix dist origin gh-pages",
     "format": "npx oxfmt",
     "lint": "npx oxlint && npx oxfmt --check",
     "lint:fix": "npx oxlint --fix && npm run format",
