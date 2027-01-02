@@ -22,6 +22,7 @@
 }
 
 .title {
+  display: flex;
   margin: 8px;
   font-size: 20px;
   user-select: none;
@@ -45,6 +46,12 @@
     background-color: var(--color_blue);
     color: white;
   }
+}
+
+.save {
+  cursor: pointer;
+  height: 20px;
+  margin-left: 12px;
 }
 
 .minimize {
